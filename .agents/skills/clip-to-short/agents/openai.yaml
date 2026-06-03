@@ -1,0 +1,7 @@
+interface:
+  display_name: "Clip to Short"
+  short_description: "Turn a long video into a 9:16 captioned short."
+  brand_color: "#FF3B30"
+
+policy:
+  allow_implicit_invocation: true
