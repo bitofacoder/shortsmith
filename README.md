@@ -28,14 +28,41 @@ settings are lifted from a faceless-shorts pipeline that ships clips daily.
 | Skill | What it does | Status |
 |-------|--------------|--------|
 | **clip-to-short** | URL/file → 9:16 highlight cut, burned captions, title card | ✅ ready |
-| script-from-source | source/transcript → first-person POV narration script | 🚧 next |
-| burn-captions | word-by-word center captions, locked readable style | 🚧 next |
-| voiceover | script → TTS audio (Kokoro / edge-tts) with timing | 🚧 next |
-| ttdy-metadata | finished clip → viral title + tags + description | 🚧 planned |
-| publish-checklist | pre-upload QA: aspect, duration, safe-area, loudness | 🚧 planned |
+| **script-from-source** | source/transcript → first-person POV narration script (JSON) | ✅ ready |
+| **voiceover** | script → TTS audio (edge-tts / Kokoro) + aligned timing | ✅ ready |
+| **burn-captions** | word-by-word center captions, locked readable style | ✅ ready |
+| ttdy-metadata | finished clip → viral title + tags + description | 🚧 next |
+| publish-checklist | pre-upload QA: aspect, duration, safe-area, loudness | 🚧 next |
 
-The goal is a full chain — **URL → cut → script → VO → captions → metadata →
-post-ready** — where each link is its own skill you can use on its own.
+The four ready skills already chain into a full pipeline — **URL → cut → script →
+VO → captions → post-ready** — and each link works on its own.
+
+## The full chain
+
+Ask your agent in plain language, or run it by hand:
+
+```bash
+S=.agents/skills
+
+# 1) long video -> a 9:16 highlight cut
+python3 $S/clip-to-short/scripts/clip_to_short.py "https://youtu.be/XXXX" \
+  --length 45 --no-captions -o cut.mp4
+
+# 2) write a first-person POV script from the source (you/the agent author it),
+#    then sanity-check it
+python3 $S/script-from-source/scripts/validate_script.py script.json
+
+# 3) synthesize the voiceover (free edge-tts) + aligned per-line timing
+python3 $S/voiceover/scripts/voiceover.py script.json -o narration.wav
+
+# 4) burn word-by-word captions and mux the narration -> finished short
+python3 $S/burn-captions/scripts/burn_captions.py cut.mp4 \
+  --script script.aligned.json --audio narration.wav -o final.mp4
+```
+
+`voiceover` writes `script.aligned.json` with the real timing of every spoken
+line; `burn-captions` reads that so the captions land exactly on the voice. The
+shared `script.json` schema is what makes the skills compose.
 
 ## Install
 
@@ -80,7 +107,7 @@ skipped — it never hard-fails on a missing filter.
 ## Roadmap
 
 - [x] `clip-to-short` flagship
-- [ ] script + voiceover + captions skills (the composing chain)
+- [x] `script-from-source` + `voiceover` + `burn-captions` (the composing chain)
 - [ ] `ttdy-metadata` and `publish-checklist`
 - [ ] a demo GIF in [`examples/`](examples/)
 

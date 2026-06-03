@@ -1,0 +1,7 @@
+interface:
+  display_name: "Voiceover"
+  short_description: "Synthesize narration audio from a script (free TTS)."
+  brand_color: "#FF3B30"
+
+policy:
+  allow_implicit_invocation: true

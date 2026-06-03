@@ -1,0 +1,7 @@
+interface:
+  display_name: "Script from Source"
+  short_description: "Write a first-person POV short-form script as JSON."
+  brand_color: "#FF3B30"
+
+policy:
+  allow_implicit_invocation: true

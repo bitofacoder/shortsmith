@@ -1,0 +1,7 @@
+interface:
+  display_name: "Burn Captions"
+  short_description: "Burn word-by-word center captions into a video."
+  brand_color: "#FF3B30"
+
+policy:
+  allow_implicit_invocation: true
