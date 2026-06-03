@@ -1,0 +1,7 @@
+interface:
+  display_name: "Publish Checklist"
+  short_description: "Pre-upload QA gate for a finished short."
+  brand_color: "#FF3B30"
+
+policy:
+  allow_implicit_invocation: true

@@ -31,11 +31,11 @@ settings are lifted from a faceless-shorts pipeline that ships clips daily.
 | **script-from-source** | source/transcript → first-person POV narration script (JSON) | ✅ ready |
 | **voiceover** | script → TTS audio (edge-tts / Kokoro) + aligned timing | ✅ ready |
 | **burn-captions** | word-by-word center captions, locked readable style | ✅ ready |
-| ttdy-metadata | finished clip → viral title + tags + description | 🚧 next |
-| publish-checklist | pre-upload QA: aspect, duration, safe-area, loudness | 🚧 next |
+| **ttdy-metadata** | finished clip → viral title + tags + description + music | ✅ ready |
+| **publish-checklist** | pre-upload QA: aspect, duration, loudness, faststart | ✅ ready |
 
-The four ready skills already chain into a full pipeline — **URL → cut → script →
-VO → captions → post-ready** — and each link works on its own.
+Six skills that chain into a full pipeline — **URL → cut → script → VO →
+captions → metadata → QA → post-ready** — and each link works on its own.
 
 ## The full chain
 
@@ -58,6 +58,12 @@ python3 $S/voiceover/scripts/voiceover.py script.json -o narration.wav
 # 4) burn word-by-word captions and mux the narration -> finished short
 python3 $S/burn-captions/scripts/burn_captions.py cut.mp4 \
   --script script.aligned.json --audio narration.wav -o final.mp4
+
+# 5) QA it before posting (aspect / duration / loudness / faststart)
+python3 $S/publish-checklist/scripts/publish_checklist.py final.mp4
+
+# 6) write the title, tags, description + a trending-music pick (agent-driven)
+#    -> run the ttdy-metadata skill, or just say "ttdy" over final.mp4
 ```
 
 `voiceover` writes `script.aligned.json` with the real timing of every spoken
@@ -108,10 +114,12 @@ skipped — it never hard-fails on a missing filter.
 
 - [x] `clip-to-short` flagship
 - [x] `script-from-source` + `voiceover` + `burn-captions` (the composing chain)
-- [ ] `ttdy-metadata` and `publish-checklist`
+- [x] `ttdy-metadata` and `publish-checklist`
 - [ ] a demo GIF in [`examples/`](examples/)
+- [ ] more source platforms, caption styles, and TTS engines
 
-Issues and PRs welcome — especially new source platforms and caption styles.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add a skill. Issues and PRs welcome —
+especially new source platforms, caption styles, and TTS engines.
 
 ## License
 

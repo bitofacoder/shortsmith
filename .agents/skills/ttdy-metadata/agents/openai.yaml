@@ -1,0 +1,7 @@
+interface:
+  display_name: "ttdy Metadata"
+  short_description: "Viral title, tags, description + trending music for a short."
+  brand_color: "#FF3B30"
+
+policy:
+  allow_implicit_invocation: true
